@@ -4,101 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Jose Lautaro Bravo — Portfolio</title>
+<link rel="stylesheet" href="style.css">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  :root {
-    --dark: #0d1117; --surface: #161b22; --surface2: #1c2333;
-    --border: rgba(255,255,255,0.08); --accent: #2C9CDB; --accent2: #1a6fa8;
-    --text: #e6edf3; --muted: #8b949e; --green: #3fb950;
-    --font: 'Space Grotesk', sans-serif; --mono: 'JetBrains Mono', monospace;
-  }
-  html { scroll-behavior: smooth; }
-  body { font-family: var(--font); background: var(--dark); color: var(--text); line-height: 1.6; min-height: 100vh; }
-  nav {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-    background: rgba(13,17,23,0.85); backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--border); padding: 0 2rem;
-    display: flex; align-items: center; justify-content: space-between; height: 60px;
-  }
-  .nav-logo { font-family: var(--mono); font-size: 14px; color: var(--accent); letter-spacing: 0.05em; }
-  .nav-links { display: flex; gap: 2rem; list-style: none; }
-  .nav-links a { font-size: 13px; color: var(--muted); text-decoration: none; transition: color 0.2s; }
-  .nav-links a:hover { color: var(--text); }
-  .hero {
-    min-height: 100vh; display: flex; flex-direction: column;
-    align-items: center; justify-content: center; text-align: center;
-    padding: 6rem 2rem 4rem; position: relative; overflow: hidden;
-  }
-  .hero::before {
-    content: ''; position: absolute; top: -200px; left: 50%; transform: translateX(-50%);
-    width: 600px; height: 600px;
-    background: radial-gradient(circle, rgba(44,156,219,0.12) 0%, transparent 70%); pointer-events: none;
-  }
-  .hero-badge {
-    display: inline-flex; align-items: center; gap: 6px;
-    background: rgba(44,156,219,0.1); border: 1px solid rgba(44,156,219,0.25);
-    border-radius: 999px; padding: 6px 16px;
-    font-family: var(--mono); font-size: 12px; color: var(--accent);
-    margin-bottom: 2rem; animation: fadeUp 0.6s ease both;
-  }
-  .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); display: inline-block; animation: pulse 2s infinite; }
-  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
-  .hero h1 { font-size: clamp(2.5rem, 6vw, 5rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 1.5rem; animation: fadeUp 0.6s 0.1s ease both; }
-  .hero h1 span { color: var(--accent); }
-  .hero p { font-size: 1.1rem; color: var(--muted); max-width: 520px; margin: 0 auto 2.5rem; animation: fadeUp 0.6s 0.2s ease both; }
-  .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; animation: fadeUp 0.6s 0.3s ease both; }
-  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 24px; border-radius: 8px; font-family: var(--font); font-size: 14px; font-weight: 500; cursor: pointer; text-decoration: none; transition: all 0.2s; border: none; }
-  .btn-primary { background: var(--accent); color: #fff; }
-  .btn-primary:hover { background: var(--accent2); transform: translateY(-1px); }
-  .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
-  .btn-outline:hover { border-color: rgba(255,255,255,0.2); background: var(--surface); }
-  @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
-  section { padding: 6rem 2rem; max-width: 900px; margin: 0 auto; }
-  .section-label { font-family: var(--mono); font-size: 12px; color: var(--accent); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.75rem; }
-  .section-title { font-size: clamp(1.8rem, 3vw, 2.5rem); font-weight: 700; letter-spacing: -0.02em; margin-bottom: 1rem; }
-  .section-desc { color: var(--muted); max-width: 520px; margin-bottom: 3rem; }
-  .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
-  .skill-chip { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 12px 16px; display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 500; transition: border-color 0.2s, transform 0.2s; }
-  .skill-chip:hover { border-color: rgba(44,156,219,0.4); transform: translateY(-2px); }
-  .skill-icon { font-size: 18px; }
-  .project-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; transition: border-color 0.2s, transform 0.2s; }
-  .project-card:hover { border-color: rgba(44,156,219,0.3); transform: translateY(-3px); }
-  .project-preview { background: var(--surface2); height: 200px; display: flex; align-items: center; justify-content: center; border-bottom: 1px solid var(--border); position: relative; overflow: hidden; }
-  .project-preview::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 50% 50%, rgba(44,156,219,0.08), transparent 70%); }
-  .mock-app { width: 260px; background: var(--dark); border: 1px solid var(--border); border-radius: 10px; padding: 12px; font-size: 11px; position: relative; z-index: 1; }
-  .mock-bar { display: flex; align-items: center; gap: 6px; margin-bottom: 10px; }
-  .mock-dot { width: 8px; height: 8px; border-radius: 50%; }
-  .mock-row { display: flex; justify-content: space-between; align-items: center; padding: 6px 8px; background: var(--surface2); border-radius: 6px; margin-bottom: 4px; font-family: var(--mono); }
-  .mock-tag { font-size: 9px; padding: 2px 6px; border-radius: 4px; background: rgba(44,156,219,0.15); color: var(--accent); }
-  .mock-chat { display: flex; gap: 6px; margin-top: 8px; }
-  .mock-bubble { background: rgba(44,156,219,0.15); border-radius: 8px; padding: 5px 8px; font-family: var(--mono); font-size: 9px; color: var(--accent); max-width: 140px; }
-  .project-body { padding: 1.5rem; }
-  .project-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 1rem; }
-  .tag { font-size: 11px; font-family: var(--mono); padding: 3px 10px; border-radius: 999px; border: 1px solid var(--border); color: var(--muted); }
-  .project-body h3 { font-size: 1.25rem; font-weight: 600; margin-bottom: 0.5rem; }
-  .project-body p { color: var(--muted); font-size: 14px; line-height: 1.7; margin-bottom: 1.25rem; }
-  .features { list-style: none; display: flex; flex-direction: column; gap: 6px; margin-bottom: 1.5rem; }
-  .features li { font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 8px; }
-  .features li::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
-  .project-links { display: flex; gap: 10px; }
-  .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px; margin-bottom: 1.5rem; }
-  .gallery img { width: 100%; aspect-ratio: 16/10; object-fit: cover; border-radius: 8px; border: 1px solid var(--border); cursor: pointer; transition: transform 0.2s, border-color 0.2s; }
-  .gallery img:hover { transform: scale(1.03); border-color: rgba(44,156,219,0.4); }
-  .gallery-label { font-family: var(--mono); font-size: 11px; color: var(--muted); margin-bottom: 0.75rem; }
-  .lightbox { display: none; position: fixed; inset: 0; z-index: 999; background: rgba(0,0,0,0.92); align-items: center; justify-content: center; }
-  .lightbox.active { display: flex; }
-  .lightbox img { max-width: 90vw; max-height: 85vh; border-radius: 10px; }
-  .lightbox-close { position: fixed; top: 20px; right: 28px; font-size: 36px; color: white; cursor: pointer; background: none; border: none; line-height: 1; }
-  .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
-  .contact-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem; text-decoration: none; transition: border-color 0.2s, transform 0.2s; display: flex; align-items: center; gap: 14px; }
-  .contact-card:hover { border-color: rgba(44,156,219,0.35); transform: translateY(-2px); }
-  .contact-icon { width: 40px; height: 40px; border-radius: 10px; background: rgba(44,156,219,0.1); display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
-  .contact-info p { font-size: 11px; color: var(--muted); margin-bottom: 2px; }
-  .contact-info span { font-size: 13px; font-weight: 500; color: var(--text); }
-  footer { border-top: 1px solid var(--border); text-align: center; padding: 2rem; font-size: 13px; color: var(--muted); font-family: var(--mono); }
-  .divider { border: none; border-top: 1px solid var(--border); max-width: 900px; margin: 0 auto; }
-</style>
 </head>
 <body>
 
@@ -127,11 +34,11 @@
 <section id="sobre-mi">
   <div class="section-label">// sobre mí</div>
   <h2 class="section-title">¿Quién soy?</h2>
-  <p style="color:var(--muted);line-height:1.8;font-size:1.05rem;max-width:680px;">
+  <p class="about-copy">
     Soy Técnico Universitario en Programación recién recibido en la UTN Tucumán. Me apasiona el desarrollo de software y la resolución de problemas técnicos. Durante mi tesis enfrenté desafíos complejos que logré superar junto a mi grupo, lo que me enseñó tanto de programación como de trabajo colaborativo.
   </p>
   <br>
-  <p style="color:var(--muted);line-height:1.8;font-size:1.05rem;max-width:680px;">
+  <p class="about-copy">
     También desarrollé una aplicación con Inteligencia Artificial y manejo de API keys — una experiencia que amplió mucho mi visión sobre lo que se puede construir con las herramientas actuales.
   </p>
 </section>
@@ -164,14 +71,14 @@
     <div class="project-preview">
       <div class="mock-app">
         <div class="mock-bar">
-          <div class="mock-dot" style="background:#ff5f57"></div>
-          <div class="mock-dot" style="background:#febc2e"></div>
-          <div class="mock-dot" style="background:#28c840"></div>
-          <span style="font-family:var(--mono);font-size:10px;color:var(--muted);margin-left:6px">TennisApp</span>
+          <div class="mock-dot mock-dot-red"></div>
+          <div class="mock-dot mock-dot-yellow"></div>
+          <div class="mock-dot mock-dot-green"></div>
+          <span class="mock-title">TennisApp</span>
         </div>
-        <div class="mock-row"><span style="color:var(--text)">Martín vs Lucas</span><span class="mock-tag">6-4</span></div>
-        <div class="mock-row"><span style="color:var(--text)">Ranking amigos</span><span class="mock-tag">#1 Martín</span></div>
-        <div class="mock-row"><span style="color:var(--text)">Próximo partido</span><span class="mock-tag">Sáb 10am</span></div>
+        <div class="mock-row"><span class="mock-value">Martín vs Lucas</span><span class="mock-tag">6-4</span></div>
+        <div class="mock-row"><span class="mock-value">Ranking amigos</span><span class="mock-tag">#1 Martín</span></div>
+        <div class="mock-row"><span class="mock-value">Próximo partido</span><span class="mock-tag">Sáb 10am</span></div>
         <div class="mock-chat"><div class="mock-bubble">¿Quién ganó más sets este mes?</div></div>
       </div>
     </div>
@@ -179,6 +86,7 @@
       <div class="project-tags">
         <span class="tag">JavaScript</span>
         <span class="tag">HTML/CSS</span>
+        <span class="tag">React Native</span>
         <span class="tag">SQL</span>
         <span class="tag">Chatbot IA</span>
       </div>
@@ -200,7 +108,25 @@
         <img src="assets/actividadAmigos.png.jpg" alt="Actividad de amigos" onclick="openLightbox(this.src)">
       </div>
       <div class="project-links">
-        <a href="https://github.com/Ellauta12" class="btn btn-outline" style="font-size:13px;padding:9px 18px;">Ver en GitHub</a>
+        <a href="https://github.com/Ellauta12" class="btn btn-outline btn-small">Ver en GitHub</a>
+      </div>
+    </div>
+  </div>
+  <div class="project-card extra-gallery">
+    <div class="project-body">
+      <div class="project-tags">
+        <span class="tag">Sitio web</span>
+        <span class="tag">Proyecto para cliente</span>
+        <span class="tag">Fotografía y drones</span>
+      </div>
+      <h3>Sitio web promocional para Facu Frames</h3>
+      <p>Desarrollé esta página web para un cliente que quería promocionar su emprendimiento de fotografía, video y drones. El sitio presenta su propuesta visual y sus servicios, y ofrece un canal de contacto para quienes quieran consultar o iniciar un proyecto.</p>
+      <p class="gallery-label">// capturas del sitio</p>
+      <div class="gallery">
+        <img src="assets/{E347B304-C3C7-45B8-B401-37A644106B53}.png" alt="Pantalla de inicio de Facu Frames" onclick="openLightbox(this.src)">
+        <img src="assets/{C4D72E5B-909B-4458-9176-0A7D8111F3B2}.png" alt="Página principal de Facu Frames" onclick="openLightbox(this.src)">
+        <img src="assets/{7D4A8C61-C156-4F2C-9BEE-1DCB8DC94B58}.png" alt="Sección de servicios de Facu Frames" onclick="openLightbox(this.src)">
+        <img src="assets/{5E020A77-A0C4-4922-A078-8479462B4C2F}.png" alt="Formulario de contacto de Facu Frames" onclick="openLightbox(this.src)">
       </div>
     </div>
   </div>
